@@ -5,10 +5,11 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\Tarif\TarifTindakanController;
 use App\Http\Controllers\Tarif\SKTarifController;
-use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Session;
+use App\Http\Controllers\User\UsersController;
+use App\Http\Controllers\User\RollsController;
 
 use App\Http\Controllers\MasterData\PasienController;
 use App\Http\Controllers\MasterData\Icd9Controller;
@@ -45,7 +46,6 @@ Route::group(['middleware' => 'loggedin'], function () {
     })->name('/');
 
     Route::get('/home', [HomeController::class, 'index'])->name('home');
-    Route::get('/user', [UserController::class, 'index'])->name('admin.user');
 
     Route::prefix('master-data')->group(function () {
         // ICD-9
@@ -133,8 +133,11 @@ Route::group(['middleware' => 'loggedin'], function () {
         Route::put('/pasien/update/{id}', [PasienController::class, 'update'])->name('master-data.pasien.update');
         Route::delete('/pasien/delete/{id}', [PasienController::class, 'destroy'])->name('master-data.pasien.delete');
 
+<<<<<<< HEAD
 
 
+=======
+>>>>>>> 3ac73906d8f43eebe5bbadf48637d52a717e7ec0
         // Asset
         Route::get('/aset', [AsetController::class, 'index'])->name('master-data.aset');
         Route::get('/aset/view', [AsetController::class, 'views'])->name('master-data.aset.view');
@@ -192,9 +195,32 @@ Route::group(['middleware' => 'loggedin'], function () {
         Route::put('/customer/update/{id}', [CustomerController::class, 'update'])->name('master-data.customer.update');
         Route::delete('/customer/delete/{id}', [CustomerController::class, 'destroy'])->name('master-data.customer.delete');
         Route::post('/customer/update-status/{id}', [CustomerController::class, 'updateStatus'])->name('master-data.customer.update-status');
+<<<<<<< HEAD
         
 
+=======
+>>>>>>> 3ac73906d8f43eebe5bbadf48637d52a717e7ec0
     });
+
+    Route::prefix('user')->group(function () {
+        // User
+        Route::get('/user', [UsersController::class, 'index'])->name('user.user');
+        Route::get('/user/view', [UsersController::class, 'views'])->name('user.user.view');
+        Route::post('/user/store', [UsersController::class, 'store'])->name('user.user.create');
+        Route::put('/user/update/{id}', [UsersController::class, 'update'])->name('user.user.update');
+        Route::delete('/user/delete/{id}', [UsersController::class, 'destroy'])->name('user.user.delete');
+        Route::post('/user/update-status/{id}', [UsersController::class, 'updateStatus'])->name('user.user.update-status');
+
+        //Rolls
+        Route::get('/roll', [RollsController::class, 'index'])->name('user.roll');
+        Route::get('/roll/view', [RollsController::class, 'views'])->name('user.roll.view');
+        Route::post('/roll/store', [RollsController::class, 'store'])->name('user.roll.create');
+        Route::put('/roll/update/{id}', [RollsController::class, 'update'])->name('user.roll.update');
+        Route::put('/roll/update-menu/{id}', [RollsController::class, 'updateMenu'])->name('user.roll.update-menu');
+        Route::delete('/roll/delete/{id}', [RollsController::class, 'destroy'])->name('user.roll.delete');
+        Route::post('/roll/update-status/{id}', [RollsController::class, 'updateStatus'])->name('user.roll.update-status');
+    });
+
     // Tarif
     Route::prefix('tarif')->group(function () {
         // SK Tarif
@@ -240,6 +266,12 @@ Route::group(['middleware' => 'loggedin'], function () {
         // Update Status
         Route::post('/update-status/{id}', [GlobalController::class, 'updateStatus'])->name('get-select-update-status');
 
+<<<<<<< HEAD
+=======
+
+        // Vendor
+        Route::get('/get-select-roll', [GlobalController::class, 'optionsSelectRoll'])->name('get-select-roll');
+>>>>>>> 3ac73906d8f43eebe5bbadf48637d52a717e7ec0
         // Aset
         Route::get('/get-select-aset', [GlobalController::class, 'optionsSelectAset'])->name('get-select-aset');
         // lokasi
@@ -248,7 +280,11 @@ Route::group(['middleware' => 'loggedin'], function () {
         Route::get('/get-select-kondisi-aset', [GlobalController::class, 'optionsSelectKondisiAset'])->name('get-select-kondisi-aset');
         // Kelompok aset
         Route::get('/get-select-kelompok-aset', [GlobalController::class, 'optionsSelectKelompokAset'])->name('get-select-kelompok-aset');
+<<<<<<< HEAD
          // Vendor
+=======
+        // Vendor
+>>>>>>> 3ac73906d8f43eebe5bbadf48637d52a717e7ec0
         Route::get('/get-select-vendor', [GlobalController::class, 'optionsSelectVendor'])->name('get-select-vendor');
 
     });

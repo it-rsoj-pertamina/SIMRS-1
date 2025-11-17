@@ -206,7 +206,11 @@
                         <img class="b-r-10" src="{{ asset('assets/images/dashboard/profile.png') }}" alt="">
                         <div class="media-body">
                             <span>{{ Session::get('nama_lengkap') }}</span>
+<<<<<<< HEAD
                             <p class="mb-0 font-roboto">Admin <i class="middle fa fa-angle-down"></i></p>
+=======
+                            <p class="mb-0 font-roboto">{{ Session::get('nama_role') }} <i class="middle fa fa-angle-down"></i></p>
+>>>>>>> 3ac73906d8f43eebe5bbadf48637d52a717e7ec0
                         </div>
                     </div>
                     <ul class="profile-dropdown onhover-show-div">

@@ -534,9 +534,13 @@
 				</div>
 				</div>
 			</div> -->
+<<<<<<< HEAD
 		  </div>
+=======
+		  <!-- </div>
+>>>>>>> 3ac73906d8f43eebe5bbadf48637d52a717e7ec0
 		</div>
-	  </div>
+	  </div> -->
 	</div>
   </div>
     <script type="text/javascript">

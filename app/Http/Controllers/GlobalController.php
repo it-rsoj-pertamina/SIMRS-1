@@ -363,4 +363,33 @@ public function optionsSelectAset(Request $request)
         ], 200);
     }
 
+<<<<<<< HEAD
+=======
+    // select Rolls
+    public function optionsSelectRoll(Request $request)
+    {
+        $query = DB::table('tbl_rolls')
+            ->where('status', '=', '1')
+            ->when($request->values != '', function ($q) use ($request) {
+                $q->where('id', '=', $request->values);
+            })
+            ->where(function ($q) use ($request) {
+                $search = $request->search;
+                $q->where('nama', 'like', "%$search%");
+                // Tambah kolom lain jika dibutuhkan
+            })
+            ->limit(5)
+            ->get();
+
+        $data = [];
+        foreach ($query as $key => $value) {
+            $data[$key]['id'] = $value->id;
+            $data[$key]['text'] = $value->nama;
+        }
+        return response()->json([
+            'data' => $data
+        ], 200);
+    }
+
+>>>>>>> 3ac73906d8f43eebe5bbadf48637d52a717e7ec0
 }
