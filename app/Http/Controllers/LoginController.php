@@ -39,7 +39,7 @@ class LoginController extends Controller
                         Session::put('LoginStatus', value: true);
                         Session::put('role', $adminData->role);
                         Session::put('username', $adminData->username);
-                        Session::put('fullname', $adminData->name);
+                        Session::put('nama_lengkap', $adminData->nama_lengkap);
                         Session::put('email', $adminData->email);
                         return response()->json([
                             'success' => true,

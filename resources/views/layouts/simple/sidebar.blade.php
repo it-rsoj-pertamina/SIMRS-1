@@ -39,7 +39,7 @@
                         </div>
                     </li>
                     <li class="sidebar-list"><i class="fa fa-thumb-tack"></i>
-                        <label class="badge badge-light-primary">5</label><a class="sidebar-link sidebar-title"
+                        <label class="badge badge-light-primary"></label><a class="sidebar-link sidebar-title"
                             href="#">
                             <svg class="stroke-icon">
                                 <use href="{{ asset('assets/svg/icon-sprite.svg#stroke-home') }}"></use>
@@ -49,13 +49,16 @@
                             </svg><span class="lan-3">Dashboard</span></a>
                         <ul class="sidebar-submenu">
                             <li><a class="lan-4" href="{{ route('home') }}">Default</a></li>
+                            @if (Session::get('username') == 'superadmin')
                             <li><a class="lan-5" href="{{ route('dashboard-02') }}">Ecommerce</a></li>
                             <li><a href="{{ route('dashboard-03') }}">Online course</a></li>
                             <li><a href="{{ route('dashboard-04') }}">Crypto</a></li>
                             <li><a href="{{ route('dashboard-05') }}">Social</a></li>
+                            @endif
                         </ul>
                     </li>
 
+                    @if (Session::get('username') == 'superadmin')
                     {{-- USER --}}
                     <li class="sidebar-list"><i class="fa fa-thumb-tack"></i>
                         <a class="sidebar-link sidebar-title" href="#">
@@ -74,14 +77,16 @@
 
                     {{-- Pasien --}}
                     <li class="sidebar-list"><i class="fa fa-thumb-tack"></i><a
-                            class="sidebar-link sidebar-title link-nav">
+                            class="sidebar-link sidebar-title link-nav" href="{{ route('master-data.pasien') }}">
                             <svg class="stroke-icon">
                                 <use href="{{ asset('assets/svg/icon-sprite.svg#stroke-user') }}"></use>
                             </svg>
                             <svg class="fill-icon">
                                 <use href="#"></use>
                             </svg><span>Pasien</span></a>
+                        </a>
                     </li>
+                    @endif
 
                     {{-- Master Data --}}
                     <li class="sidebar-list"><i class="fa fa-thumb-tack"></i>
@@ -96,6 +101,7 @@
                             <span>Master Data</span>
                         </a>
                         <ul class="sidebar-submenu">
+                            @if (Session::get('username') == 'superadmin')
                             <li><a class="{{ Request::is('master-data.icd-9*') ? 'active' : '' }}"
                                     href="{{ route('master-data.icd-9') }}">ICD 9</a></li>
                             <li><a href="{{ route('master-data.icd-10') }}">ICD 10</a></li>
@@ -105,12 +111,43 @@
                             <li><a href="{{ route('master-data.poli') }}">Poliklinik</a></li>
                             <li><a href="{{ route('master-data.jadwal-dokter') }}">Jadwal Dokter</a></li>
                             <li><a href="{{ route('master-data.penjamin') }}">Penjamin</a></li>
+                            @endif
+                            <li><a href="{{ route('master-data.aset') }}">Asset & Inventaris</a></li>
+                            <li><a href="{{ route('master-data.lokasi') }}">Lokasi</a></li>
+                            <li><a href="{{ route('master-data.kondisi-aset') }}">Kondisi Asset</a></li>
+                            <li><a href="{{ route('master-data.kelompok-aset') }}">Kelompok Asset</a></li>
+                            <li><a href="{{ route('master-data.customer') }}">Vendor</a></li>
                         </ul>
                     </li>
+
+                        {{-- mutasi --}}
+                        <li class="sidebar-list"><i class="fa fa-thumb-tack"></i><a
+                                class="sidebar-link sidebar-title link-nav" href="{{ route('master-data.mutasi') }}">
+                                <svg class="stroke-icon">
+                                    <use href="{{ asset('assets/svg/icon-sprite.svg#fill-learning') }}"></use>
+                                </svg>
+                                <svg class="fill-icon">
+                                    <use href="#"></use>
+                                </svg><span>mutasi</span></a>
+                            </a>
+                        </li>
+
+                    {{-- kalibrasi --}}
+                    <li class="sidebar-list"><i class="fa fa-thumb-tack"></i><a
+                            class="sidebar-link sidebar-title link-nav" href="{{ route('master-data.kalibrasi') }}">
+                            <svg class="stroke-icon">
+                                <use href="{{ asset('assets/svg/icon-sprite.svg#fill-others') }}"></use>
+                            </svg>
+                            <svg class="fill-icon">
+                                <use href="#"></use>
+                            </svg><span>kalibrasi</span></a>
+                        </a>
+                    </li>
+
+                    @if (Session::get('username') == 'superadmin')
                     {{-- Tarif --}}
                     <li class="sidebar-list"><i class="fa fa-thumb-tack"></i>
-                        <a class="sidebar-link sidebar-title {{ Request::is('tarif*') ? 'active' : '' }}"
-                            href="#">
+                        <a class="sidebar-link sidebar-title {{ Request::is('tarif*') ? 'active' : '' }}" href="#">
                             <svg class="stroke-icon">
                                 <use href="{{ asset('assets/svg/icon-sprite.svg#doller-return') }}"></use>
                             </svg>
@@ -817,6 +854,7 @@
                             </svg><span>Support Ticket</span></a></li>
                 </ul>
             </div>
+            @endif
             <div class="right-arrow" id="right-arrow"><i data-feather="arrow-right"></i></div>
         </nav>
     </div>
